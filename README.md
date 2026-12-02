@@ -21,7 +21,7 @@ https://github.com/user-attachments/assets/368c0d84-e00c-42e8-bccd-473feab84650
 
 ## News
 
-- **[2026/12/02]** Bug fix: corrected the 0.1 s camera–label time offset in Fisheye3DOD (`*_lagfix.pkl` on [Hugging Face](https://huggingface.co/datasets/danny042/Fisheye3DOD)).
+- **[2026/12/02]** Fisheye3DOD dataset bug fix.
 - **[2026/11/10]** Datasets and checkpoints are now available on Hugging Face.
 - **[2026/10/15]** ROSA has been accepted to WACV 2027!
 - **[2026/10/15]** The official implementation is now publicly available.
