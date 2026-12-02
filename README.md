@@ -21,7 +21,7 @@ https://github.com/user-attachments/assets/368c0d84-e00c-42e8-bccd-473feab84650
 
 ## News
 
-- **[2026/12/02]** Fixed a bug in the original Fisheye3DOD release: the fisheye images are rendered one simulator tick (0.1 s) before the LiDAR and 3D boxes, so moving objects were labelled ahead of their image position. Corrected annotation files (`fisheye3dod_infos_{train,val}_lagfix.pkl`) are now on [Hugging Face](https://huggingface.co/datasets/danny042/Fisheye3DOD); the original files are kept for reproducing the paper.
+- **[2026/12/02]** Bug fix: corrected the 0.1 s camera–label time offset in Fisheye3DOD (`*_lagfix.pkl` on [Hugging Face](https://huggingface.co/datasets/danny042/Fisheye3DOD)).
 - **[2026/11/10]** Datasets and checkpoints are now available on Hugging Face.
 - **[2026/10/15]** ROSA has been accepted to WACV 2027!
 - **[2026/10/15]** The official implementation is now publicly available.
