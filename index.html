@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROSA · Surround-View Fisheye 3D Detection</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f7f3;color:#132325;font:17px/1.55 Arial,sans-serif;max-width:1220px;padding:0 4vw 50px}nav,header,.row,.switch{display:flex;align-items:center;gap:20px;flex-wrap:wrap}nav{padding:20px 0;border-bottom:1px solid #bcc8c6;font-size:14px}nav strong{margin-right:auto;letter-spacing:2px}a{color:inherit;text-underline-offset:5px}nav a{text-decoration:none}a:hover{color:#00826e}header{padding:46px 0 34px;justify-content:space-between}h1{font-size:clamp(72px,11vw,142px);letter-spacing:-.08em;line-height:1;margin:0 0 14px}h2{font-size:clamp(29px,4vw,48px);line-height:1.1;letter-spacing:-.045em;margin:12px 0 24px}h3{margin:0;font-size:clamp(21px,2.6vw,33px);line-height:1.18;letter-spacing:-.035em}header div:last-child{max-width:650px;flex:1;min-width:min(340px,100%)}small,b,label{font:600 13px monospace;letter-spacing:.04em}small{color:#007665}p{max-width:780px}video,img{width:100%;display:block;border-radius:10px;background:#000}button,.link{font:600 14px Arial;padding:11px 18px;border-radius:30px;border:1px solid #9eadab;background:transparent;cursor:pointer;text-decoration:none;color:inherit}button[aria-pressed=true],.link{background:#123934;color:white}.switch{gap:7px;margin-bottom:14px}.switch span{margin-left:auto}section{border-top:1px solid #bdc6c3;margin-top:54px;padding-top:28px}#stats{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0;gap:12px}#stats div{border-left:2px solid #008470;padding-left:16px}strong{display:block;font-size:1.55em;letter-spacing:-.04em}.note{font-size:14px;color:#506266;margin:10px 0}canvas{width:100%;display:block}article{flex:1;min-width:0;background:#112327;border-radius:12px;overflow:hidden;color:white;padding:12px;text-align:center}input{accent-color:#008470;vertical-align:middle}#seek{width:100%}table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:12px 7px;border-bottom:1px solid #c9d0cc}td:first-child,th:first-child{text-align:left}tr:last-child{background:#d5f2e6;font-weight:bold}pre{white-space:pre-wrap;background:#e7eee9;padding:20px;font-size:14px}summary{cursor:pointer} @media(max-width:720px){header{padding:22px 0}nav{gap:12px}nav strong{display:none}.switch span{display:none}#stats{grid-template-columns:1fr 1fr}body{font-size:15px}.row{gap:8px}article{padding:5px;font-size:12px}td,th{font-size:12px;padding:8px 3px}}
+</style>
+<nav><strong>ROSA</strong><a href="#method">Method</a><a href="#compare">Compare</a><a href="#results">Results</a><a href="#cite">Citation</a><a href="https://github.com/kdh044/ROSA">GitHub ↗</a></nav>
+<header><div><h1>ROSA</h1><small>WACV 2027</small></div><div><h3>Ray-aware Observation Selection and Aggregation for Surround-View Fisheye 3D Detection</h3><p>DongHun Kim &nbsp; · &nbsp; Sang Jun Lee &nbsp; · &nbsp; HyungGi Jo<sup>†</sup></p><div class="row"><a class="link" href="https://github.com/kdh044/ROSA">Code ↗</a><a href="https://github.com/kdh044/ROSA/blob/main/docs/DATA.md">Data &amp; checkpoints ↗</a></div></div></header>
+<div class="switch"><button aria-pressed="true" onclick="demoTab(0)">Fisheye3DOD</button><button aria-pressed="false" onclick="demoTab(1)">KITTI-360</button><span class="note" id="source">Simulation · Four fisheye views</span></div>
+<video id="demo" src="demo.mp4" poster="poster.jpg" autoplay muted playsinline loop controls></video>
+<p class="note">Colored boxes show ROSA predictions projected into each camera. Objects may be occluded in individual views.</p>
+<div id="stats"><div><strong>61.43</strong>mAP</div><div><strong>66.47</strong>FDS</div><div><strong>0.429 m</strong>mATE</div><div><strong>43.2</strong>FPS</div></div>
+<small>FISHEYE3DOD · FULL VALIDATION SET</small>
+<section id="method"><small>01 / METHOD</small><h2>Which camera sees the object best?</h2><p>The same car can appear large in one camera and stretched near the edge of another. ROSA uses the projected geometry of each object to weight camera views and feature scales. It also adds the calibrated viewing direction to each sampled feature.</p><img src="overview.png" loading="lazy" alt="ROSA architecture from the official repository"></section>
+<section id="compare"><small>02 / INTERACTIVE COMPARISON</small><h2>Compare positions from above</h2><p>Follow the white ground-truth boxes on both maps. Colored outlines show each model’s predictions. Scrub through the same 31 validation frames or lower the confidence cutoff to reveal additional detections.</p>
+<video src="compare.mp4" id="clip" muted playsinline controls preload="metadata"></video>
+<p class="note">Top row · FisheyePETR &nbsp; / &nbsp; Bottom row · ROSA &nbsp; / &nbsp; Camera overlays fixed at 0.35</p>
+<div class="row"><article style="color:#ff9285">FisheyePETR<canvas width="680" height="680"></canvas></article><article style="color:#58f3bc">ROSA<canvas width="680" height="680"></canvas></article></div>
+<input type="range" min="0" max="30" value="0" id="seek" aria-label="Frame">
+<div class="row"><b id="counter"></b><label>BEV confidence <input type="range" min="5" max="90" value="35" id="cut"> <output id="value"></output></label></div>
+<p class="note">Town03 · SoftRainNoon · Forward is up · 10 m grid · White outlines indicate ground truth. The slider only changes the maps. The benchmark uses all submitted scores.</p></section>
+<section id="results"><small>03 / RESULTS</small><h2>Fisheye3DOD validation</h2><p>ROSA improves mAP by 22.60 points over FisheyePETR and reduces mean translation error by 39.7%.</p>
+<table><tr><th>Method</th><th>mAP ↑</th><th>FDS ↑</th><th>mATE (m) ↓</th><th>FPS ↑</th></tr>
+<tr><td>FisheyePETR</td><td>38.83</td><td>48.42</td><td>0.711</td><td>42.6</td></tr>
+<tr><td>FisheyeBEVDet</td><td>39.87</td><td>50.00</td><td>0.582</td><td>58.4</td></tr>
+<tr><td>Sparse4D</td><td>56.44</td><td>63.42</td><td>0.462</td><td>38.2</td></tr>
+<tr><td>ROSA</td><td>61.43</td><td>66.47</td><td>0.429</td><td>43.2</td></tr></table>
+<p class="note">Reported full-split results. AP uses ground-plane center distances of 0.5, 1, 2 and 4 m.</p><a href="https://github.com/kdh044/ROSA/blob/main/docs/RESULTS.md">Full results ↗</a></section>
+<section id="cite"><small>04 / CITATION</small><pre>@unpublished{ROSA,
+  title = {ROSA: Ray-aware Observation Selection and Aggregation for Surround-View Fisheye 3D Detection},
+  author = {Kim, DongHun and Lee, Sang Jun and Jo, HyungGi},
+  year = {2027},
+  note = {WACV 2027}
+}</pre><p class="note">† Corresponding author</p></section>
+<script src="frames.js"></script><script src="app.js"></script></html>
